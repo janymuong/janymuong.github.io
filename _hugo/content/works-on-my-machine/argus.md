@@ -31,3 +31,12 @@ given a retinal fundus photo, argus predicts a dr severity grade:
 | 3 | severe |
 | 4 | proliferative dr |
 
+## architecture
+
+```mermaid
+flowchart LR
+    app["mobile app<br/>expo, react native"] -->|"graphql upload + jwt"| api["django + strawberry<br/>patient, clinician, admin"]
+    api -->|"clinician only"| inf["onnx runtime<br/>efficientnet-b0, exported from pytorch"]
+    inf -->|"grade 0-4 + confidence"| api
+    mcp["mcp server<br/>paper search + predict tool"] -.-> api
+```

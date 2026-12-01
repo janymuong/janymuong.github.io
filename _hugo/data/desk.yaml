@@ -29,24 +29,26 @@ cards:
       - { text: "read the write-up", page: ml-microservice-api-k8s }
 
   - kind: code
-    label: schema.graphql
+    lang: dockerfile
+    label: Dockerfile
     x: 52
     y: 0
     w: 45
     rot: 3
     code: |
-      type PredictionResult {
-        predictedClass: String!
-        confidence: Float!
-        allProbabilities: [ClassProbability!]!
-      }
+      FROM python:stretch
+      COPY . /app
+      WORKDIR /app
+      RUN pip install --upgrade pip
+      RUN pip install -r requirements.txt
+      ENTRYPOINT ["gunicorn", "-b", ":8080", "main:APP"]
     links:
-      - { text: "argus write-up", page: argus }
+      - { text: "fsnd04 write-up", page: fsnd04-eks-cicd }
 
   - kind: text
     label: SafeScript
     x: 51
-    y: 250
+    y: 290
     w: 44
     rot: -4
     text: "AI-assisted medication identification and drug interaction safety system for elderly patients."
@@ -54,6 +56,7 @@ cards:
       - { text: "view source", url: "https://github.com/safescript-hub/safescript" }
 
   - kind: terminal
+    lang: shell
     label: terminal
     x: 5
     y: 418
@@ -71,7 +74,7 @@ cards:
   - kind: sticky
     x: 62
     y: 520
-    w: 30
+    w: 37
     rot: -6
     code: |
       works on my machine :)

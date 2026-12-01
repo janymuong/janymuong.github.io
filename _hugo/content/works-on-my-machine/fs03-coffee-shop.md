@@ -27,19 +27,19 @@ A Udacity Full Stack Nanodegree project (identity and access management). The Io
 
 ## architecture
 
-```text
-Ionic app ──login──▶ Auth0 ──JWT (with permissions)──▶ Ionic app
-    │
-    └── Authorization: Bearer <jwt> ──▶ Flask API
-                                          │
-                       @requires_auth('post:drinks')
-                       1. read bearer token
-                       2. verify RS256 signature via Auth0 JWKS
-                       3. check audience + issuer
-                       4. check permission in the token
-                                          │
-                                          ▼
-                              SQLAlchemy ▶ SQLite
+```mermaid
+sequenceDiagram
+    participant app as ionic app
+    participant a0 as auth0
+    participant api as flask api
+    participant db as sqlite
+    app->>a0: log in
+    a0-->>app: jwt, with the user's permissions
+    app->>api: request + bearer jwt
+    api->>a0: fetch public keys (jwks)
+    api->>api: check signature, audience, issuer, permission
+    api->>db: read or change drinks
+    api-->>app: 200 json, or 401 / 403
 ```
 
 ## endpoints

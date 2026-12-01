@@ -153,6 +153,10 @@ pre.mermaid .nodeLabel p {
   color: var(--neon);
 }
 
+/* wide diagrams scroll sideways on a phone instead of shrinking until the text is unreadable */
+pre.mermaid svg {
+  min-width: 640px;
+}
 
 pre.mermaid:not([data-processed]) {
   opacity: 0.4;
@@ -1085,6 +1089,16 @@ header .tagline {
   .tb-ico-wrap {
     animation: none;
   }
+}
+
+/* light highlighting inside the code cards */
+.desk-code .kw,
+.desk-code .ps {
+  color: var(--neon);
+}
+ 
+.desk-code .kw {
+  font-weight: bold;
 }
 
 /* ---------- navigation ---------- */

@@ -31,3 +31,15 @@ create-stack.sh delete-stack.sh update-stack.sh
 
 These are (reusable) helper scripts that can be used to create, delete, and update CloudFormation stacks.
 
+## architecture
+
+```mermaid
+flowchart LR
+    tpl["final-project-starter.yml<br/>the template"] --> cfn
+    par["server-parameters.json<br/>names, cidrs, ami, size"] --> cfn
+    sh["create / update / delete-stack.sh<br/>(aws cloudformation)"] --> cfn["cloudformation stack"]
+    cfn --> net["network<br/>vpc, 2 public + 2 private subnets,<br/>internet gateway, 2 nat gateways"]
+    cfn --> lb["application load balancer<br/>public subnets, http :80"]
+    cfn --> web["auto scaling group<br/>3 to 5 apache servers, private subnets"]
+    lb --> web
+```

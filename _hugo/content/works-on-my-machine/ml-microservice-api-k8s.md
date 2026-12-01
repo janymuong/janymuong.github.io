@@ -26,22 +26,13 @@ Not a medical device.
 
 ## architecture
 
-```text
-client ──POST /predict──▶ gunicorn
-                              │
-                              ▼
-                     Flask app (app.py)
-                     reads .npy / .edf / JSON
-                              │
-                              ▼
-                  preprocessing (shared with training)
-                  100 Hz, 0.3-35 Hz band-pass, 30 s epochs
-                              │
-                              ▼
-        SleepNet( 1-D CNN ▶ bidirectional GRU, 20-epoch windows )
-                              │
-                              ▼
-          { "stages": [...], "summary": {...}, "trained_on": ... }
+```mermaid
+flowchart LR
+    client["client<br/>.npy, .edf or json"] -->|"POST /predict"| api["flask + gunicorn<br/>2 pods on kubernetes"]
+    api --> pre["preprocessing<br/>100 hz, band-pass,<br/>30 s epochs"]
+    pre --> net["sleepnet<br/>1-d cnn + bi-gru"]
+    net --> out["hypnogram + summary<br/>(json)"]
+    train["train.py<br/>sleep-edf, split by subject"] -.->|"sleepnet.pt"| net
 ```
 
 ## build and run

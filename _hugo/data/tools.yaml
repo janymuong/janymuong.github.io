@@ -40,6 +40,7 @@ rows:
       - { name: bash,       icon: gnu-bash.svg,    url: "https://www.gnu.org/software/bash/" }
       - { name: git,        icon: git.svg,         url: "https://git-scm.com" }
       - { name: arch btw,   icon: arch.png,        url: "https://archlinux.org" }
+      - { name: hyprland,   icon: hyprland-mark.svg, url: "https://hypr.land" }
       - { name: neovim,     icon: neovim-mark.svg, url: "https://neovim.io" }
       - { name: vs code,    icon: vs_code.svg,     url: "https://code.visualstudio.com" }
       - { name: cloud9,     icon: cloud9.svg,      url: "https://aws.amazon.com/cloud9/" }

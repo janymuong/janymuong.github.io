@@ -18,14 +18,18 @@
       <span class="mx-h">{{ index $labels $i }}</span>
       {{- range $j, $v := $row }}
       {{- $p := div (float $v) (float $sum) }}
-      <span class="mx-c{{ if eq $i $j }} mx-d{{ end }}" style="--a: {{ printf "%.2f" (add 0.06 (mul 0.6 $p)) }}">{{ $v }}</span>
+      <span class="mx-c{{ if eq $i $j }} mx-d{{ end }}"
+      style="--a: {{ printf `%.2f` (add 0.06 (mul 0.6 $p)) }}">{{ $v }}</span>
       {{- end }}
       {{- end }}
     </div>
     {{- with .caption }}<p class="desk-caption">{{ . }}</p>{{ end }}
 
     {{- else if or (eq .kind "code") (eq .kind "terminal") }}
-    <pre class="desk-code">{{ strings.TrimRight "\n" .code }}</pre>
+    {{- $code := htmlEscape (strings.TrimRight "\n" .code) }}
+    {{- if eq .lang "dockerfile" }}{{ $code = replaceRE `(?m)^([A-Z]{2,})\b` `<span class="kw">${1}</span>` $code }}{{ end }}
+    {{- if eq .lang "shell" }}{{ $code = replaceRE `(?m)^\$ ` `<span class="ps">${0}</span>` $code }}{{ end }}
+    <pre class="desk-code">{{ $code | safeHTML }}</pre>
 
     {{- else if eq .kind "text" }}
     <p class="desk-text">{{ .text }}</p>
