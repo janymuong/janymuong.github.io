@@ -2,8 +2,7 @@
 # kind: work | degree | course (only changes the dot on the line)
 
 summary: >-
-  I like training neural networks. I build machine learning systems, then make sure they
-  survive contact with production. My work runs from model development in PyTorch and
+  My work runs from model development in PyTorch and
   TensorFlow through to the Docker and Kubernetes infrastructure that keeps them alive in
   the real world. I care less about a model's accuracy on a slide than whether it holds up
   under real traffic.
@@ -17,10 +16,10 @@ work:
     points:
       - "Built backend modules and API endpoints using Strawberry Django/GraphQL, supporting medical lab features."
       - "Designed database schemas and business logic layers, optimizing query performance and maintaining architectural integrity within the existing production environment."
-    see:
-      label: "the same stack, on my own project"
-      links:
-        - { name: "argus", url: "works-on-my-machine/argus/" }
+    # see:
+    #   label: "the same stack, on my own project"
+    #   links:
+    #     - { name: "argus", url: "works-on-my-machine/argus/" }
 
   - kind: work
     when: "May 2024 – Aug 2024"
