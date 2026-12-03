@@ -6,7 +6,7 @@ featured: true
 highlights:
   - "model: a PyTorch CNN+GRU that stages sleep from one EEG channel"
   - "trained on real Sleep-EDF recordings, split by subject: Cohen's kappa 0.78 on 4 held-out subjects"
-  - "served with gunicorn, containerised with Docker, deployed on Kubernetes (minikube) with health probes"
+  - "served with gunicorn, containerized with Docker, deployed on Kubernetes, with health probes"
 stack: ["python", "pytorch", "kubernetes", "docker", "neural-nets","flask", "gunicorn", ]
 repo: "https://github.com/janymuong/ml-microservice-api-k8s"
 image: "https://hub.docker.com/r/janymuong/eeg-sleep-staging"
