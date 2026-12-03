@@ -47,9 +47,7 @@ NAME                       STATUS    STACK{{ range $section.Pages.ByWeight }}
 
 <p class="home-links">
     <a class="pill" href="{{ $section.RelPermalink }}">{{ partial "icon.html" "folder" }} all projects {{ partial "icon.html" "arrow-right" }}</a>
-    <a class="pill" href="{{ "experience/" | relURL }}">{{ partial "icon.html" "briefcase" }}experience</a>
-    <!-- <a class="pill" href="{{ $section.RelPermalink }}">{{ partial "icon.html" "arrow-right" }}all projects</a> -->
-    <!-- <a class="pill" href="{{ "resume.pdf" | relURL }}">{{ partial "icon.html" "download" }}resume</a> -->
+    <a class="pill" href="{{ "experience/" | relURL }}">{{ partial "icon.html" "briefcase" }}experience {{ partial "icon.html" "arrow-right" }}</a>
   </p>
 
 <h3 class="section-title no-border">{{ partial "icon.html" "tool" }}toolbox:</h3>
