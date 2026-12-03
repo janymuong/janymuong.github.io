@@ -1,10 +1,10 @@
 ---
 title: "ml-microservice-k8s"
-description: "a pytorch sleep-staging model wrapped within an api, containerized with docker and run on kubernetes (minikube). started life as a scikit-learn house-price service."
+description: "a pytorch sleep-staging model wrapped within an api, containerized with docker and run on kubernetes (minikube)."
 weight: 1
 featured: true
 highlights:
-  - "swapped a scikit-learn price model for a PyTorch CNN+GRU that stages sleep from one EEG channel"
+  - "model: a PyTorch CNN+GRU that stages sleep from one EEG channel"
   - "trained on real Sleep-EDF recordings, split by subject: Cohen's kappa 0.78 on 4 held-out subjects"
   - "served with gunicorn, containerised with Docker, deployed on Kubernetes (minikube) with health probes"
 stack: ["python", "pytorch", "kubernetes", "docker", "neural-nets","flask", "gunicorn", ]
@@ -20,7 +20,7 @@ ml-microservice-api-k8s: serve an EEG sleep-staging model over HTTP, in a contai
 
 A Flask API with one real endpoint, `POST /predict`. It takes one night of single-channel EEG (`.npy`, `.edf` or JSON) and labels every 30-second epoch as Wake, N1, N2, N3 or REM. It returns the hypnogram plus sleep efficiency, sleep latency and REM latency.
 
-It began as a scikit-learn Boston-housing service. That version lives on in `legacy/boston-sklearn`; the Docker, Makefile, CI and Kubernetes plumbing was kept and adapted.
+OTHERS/Tools: Docker, Makefile, CI and Kubernetes plumbing.
 
 Not a medical device.
 
@@ -62,7 +62,7 @@ N2 and N3 are strong (F1 0.90). N1 is the weak stage (F1 0.47).
 
 ## what changed, and the limits
 
-- **A different model.** scikit-learn on six housing features gave way to PyTorch on raw EEG. Preprocessing is one shared module, so training and serving cannot drift apart.
+- **A model.** PyTorch on raw EEG, preprocessing is one shared module, so training and serving cannot drift apart.
 - **Splitting by subject.** Both nights of a person land in the same split. Splitting by night leaks a person's EEG signature into the test set and inflates the scores.
 - **Same code scores and serves.** The windowed prediction function that scores the test set also answers `/predict`, so the reported metrics describe what the API does.
 - **Safe uploads.** `.npy` files are loaded with `allow_pickle=False`, so a malicious upload cannot run code.
