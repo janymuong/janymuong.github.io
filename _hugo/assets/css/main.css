@@ -890,7 +890,7 @@ header .tagline {
 .tb-row {
   --item: 104px;   /* width of one tool */
   --wrap: 58px;    /* the round "bead" the icon sits in */
-  --icon: 40px;
+  --icon: 32px;
   --pad: 1rem;
   --wire: calc(var(--pad) + var(--wrap) / 2);
   position: relative;
