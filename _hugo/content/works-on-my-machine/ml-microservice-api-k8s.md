@@ -1,6 +1,6 @@
 ---
 title: "ml-microservice-k8s"
-description: "a pytorch sleep-staging model wrapped within an api, containerized with docker and run on kubernetes."
+description: "a Pytorch sleep-staging model wrapped within an API, containerized and run on Kubernetes."
 weight: 1
 featured: true
 highlights:
@@ -60,7 +60,7 @@ Split by subject (60/20/20), best epoch picked on validation, test subjects scor
 
 N2 and N3 are strong (F1 0.90). N1 is the weak stage (F1 0.47).
 
-## what changed, and the limits
+## Model, and the limits:
 
 - **A model.** PyTorch on raw EEG, preprocessing is one shared module, so training and serving cannot drift apart.
 - **Splitting by subject.** Both nights of a person land in the same split. Splitting by night leaks a person's EEG signature into the test set and inflates the scores.
