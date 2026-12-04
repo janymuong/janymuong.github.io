@@ -1,6 +1,6 @@
 ---
 title: "ml-microservice-k8s"
-description: "a Pytorch sleep-staging model wrapped within an API, containerized and run on Kubernetes."
+description: "a PyTorch sleep-staging model wrapped within an API, containerized and run on Kubernetes."
 weight: 1
 featured: true
 highlights:
